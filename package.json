@@ -1,0 +1,24 @@
+{
+  "name": "boggula-vijay-simha-reddy-portfolio",
+  "version": "1.0.0",
+  "description": "Premium 3D Developer & Data Analyst Portfolio for Boggula Vijay Simha Reddy",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js",
+    "build": "echo \"Production build ready in current directory!\""
+  },
+  "keywords": [
+    "portfolio",
+    "threejs",
+    "webgl",
+    "3d",
+    "data-analyst",
+    "developer",
+    "machine-learning",
+    "python"
+  ],
+  "author": "Boggula Vijay Simha Reddy",
+  "license": "MIT"
+}

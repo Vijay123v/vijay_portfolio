@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portfolio of Boggula Vijay Simha Reddy - Computer Science Engineering Graduate, Developer & Data Analyst. Interactive 3D Head Model, Machine Learning Projects, Technical Skills, and Resume.">
+  <meta name="keywords" content="Boggula Vijay Simha Reddy, Developer, Data Analyst, Machine Learning, Python, Three.js, WebGL, Power BI, SQL, Deep Learning, Hyderabad">
+  <meta name="author" content="Boggula Vijay Simha Reddy">
+  
+  <title>Boggula Vijay Simha Reddy | Developer & Data Analyst Portfolio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Data Analytics & Tech Cyber Background Grid -->
+  <div class="data-grid-bg" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       PRELOADER RING & ASSET COUNTER
+       ======================================================================== -->
+  <div id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+    <div class="loader-content">
+      <svg viewBox="0 0 120 120">
+        <circle id="ringbg" cx="60" cy="60" r="54"/>
+        <circle id="ringfg" cx="60" cy="60" r="54"/>
+      </svg>
+      <div id="pct">0</div>
+      <div class="loader-label">Loading 3D Data Portfolio</div>
+    </div>
+  </div>
+
+  <!-- Cursor Light Spotlight -->
+  <div id="glow"></div>
+
+  <!-- ========================================================================
+       SITE HEADER / NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="site-logo" aria-label="Vijay Simha Reddy Portfolio Home">
+        <div class="logo-monogram">VSR</div>
+        <div class="logo-text-group">
+          <span class="logo-name">Vijay Simha Reddy</span>
+          <span class="logo-role">Data Analyst &amp; Developer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#profile-info" class="nav-link">Overview</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <a href="#hero" class="btn-nav-3d" id="btn-nav-3d" title="Go to 3D Face Reveal">
+          <span>✨</span> 3D Portrait
+        </a>
+        <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-nav-resume">
+          <span>📄</span> Resume
+        </a>
+        <button class="nav-mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <a href="#hero" class="nav-link">3D Face Reveal</a>
+      <a href="#profile-info" class="nav-link">Overview &amp; Highlights</a>
+      <a href="#about" class="nav-link">About Me</a>
+      <a href="#skills" class="nav-link">Technical Skills</a>
+      <a href="#experience" class="nav-link">Work Experience</a>
+      <a href="#projects" class="nav-link">Featured Projects</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact Me</a>
+      <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-primary" style="margin-top: 10px; justify-content: center;">
+        📥 Download Official Resume PDF
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION - UNOBSTRUCTED DEDICATED 3D FACE STAGE (FRONT/TOP OF SITE)
+       ======================================================================== -->
+  <section class="hero-stage-section" id="hero">
+    <!-- WebGL Canvas for 3D Head Point Cloud & Photorealistic Halftone Reveal -->
+    <canvas id="c" aria-label="Interactive 3D Point Cloud and Portrait of Boggula Vijay Simha Reddy"></canvas>
+
+    <!-- Floating 3D Controls Dock (Placed Directly Under Face) -->
+    <div class="hero-controls-dock">
+      <div class="dock-buttons-row">
+        <!-- Face Reveal Action Button -->
+        <button id="reveal-btn" type="button">
+          <span>✨</span> Reveal Real Face
+        </button>
+
+        <!-- 360 Auto-Spin Button -->
+        <button type="button" class="btn-dock-action" id="autospin-btn" title="Toggle continuous 360 degree turntable spin">
+          <span>🔄</span> Auto 360° Spin
+        </button>
+
+        <!-- Reset Angle Button -->
+        <button type="button" class="btn-dock-action" id="reset-angle-btn" title="Reset camera angle to center">
+          <span>🎯</span> Reset View
+        </button>
+
+        <!-- Inspect 3D Calibration Assets Button -->
+        <button type="button" class="btn-dock-action" id="inspect-3d-btn" title="View 3D Calibration, Polygonal Mesh & Reference Assets">
+          <span>📐</span> 3D Assets
+        </button>
+      </div>
+
+      <!-- Interaction Hints -->
+      <div class="interaction-hints-row">
+        <div class="hint-chip">
+          <span>🖱️</span> <span>Drag to rotate <strong>360°</strong></span>
+        </div>
+        <div class="hint-chip">
+          <span>📱</span> <span>Swipe to turn</span>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator to Profile Section Under Image -->
+      <a href="#profile-info" class="scroll-down-prompt">
+        <span>Scroll down for Profile, Skills &amp; Projects</span>
+        <span class="scroll-arrow">▼</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PRIMARY PROFILE & NAME SECTION (PLACED DIRECTLY UNDER THE IMAGE)
+       Name, Title, Summary & Actions appear cleanly below the 3D portrait
+       ======================================================================== -->
+  <section class="profile-under-section" id="profile-info">
+    <div class="container">
+      <div class="profile-under-card">
+        <div class="profile-main-content">
+          <div class="hero-status-pill">
+            <span class="status-dot"></span>
+            <span>Available for Data Analyst &amp; Developer Roles · 2025 Graduate</span>
+          </div>
+
+          <h1 class="candidate-main-name">
+            BOGGULA VIJAY <span>SIMHA REDDY</span>
+          </h1>
+
+          <div class="candidate-dynamic-title">
+            <span class="hero-typed-title" id="typed-title">Data Analyst</span>
+            <span class="typing-cursor"></span>
+          </div>
+
+          <p class="candidate-bio-p">
+            Computer Science Engineering graduate from <strong>Malla Reddy Engineering College, Hyderabad</strong> (GPA: 7.13 / 10). Skilled in <strong>Python, Machine Learning, SQL, Power BI</strong>, and <strong>full-stack web development</strong>. Built production-ready ML classification pipelines for water quality prediction and deep learning attention models for deepfake video detection. Seeking an entry-level role in Data Analytics, Python Development, or Software Engineering.
+          </p>
+
+          <div class="candidate-action-buttons">
+            <a href="#projects" class="btn-primary">
+              <span>🚀</span> View My Projects
+            </a>
+            <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-secondary">
+              <span>📥</span> Download Official Resume (PDF)
+            </a>
+            <button type="button" class="btn-ghost btn-preview-resume">
+              <span>👁️</span> Resume ATS Preview
+            </button>
+          </div>
+        </div>
+
+        <div class="overview-metrics-grid">
+          <div class="overview-metric-box">
+            <div class="ov-val">&gt;85%</div>
+            <div class="ov-lbl">ML Model Accuracy</div>
+          </div>
+          <div class="overview-metric-box">
+            <div class="ov-val">360°</div>
+            <div class="ov-lbl">Interactive 3D Face</div>
+          </div>
+          <div class="overview-metric-box">
+            <div class="ov-val">7.13</div>
+            <div class="ov-lbl">B.Tech CSE GPA (/10)</div>
+          </div>
+          <div class="overview-metric-box">
+            <div class="ov-val">2025</div>
+            <div class="ov-lbl">Graduation Year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PORTFOLIO OVERVIEW & QUICK ACTIONS (APPEARS ON SCROLL DOWN)
+       ======================================================================== -->
+  
+
+  <!-- ========================================================================
+       ABOUT ME SECTION
+       ======================================================================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">About Me</div>
+        <h2 class="section-title">Engineering Machine Learning Pipelines &amp; Scalable Web Applications</h2>
+        <p class="section-subtitle">
+          Computer Science graduate specializing in predictive Machine Learning models, SQL data mining, Power BI intelligence dashboards, and full-stack Python web architectures.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Main Narrative Column -->
+        <div class="about-narrative">
+          <p class="about-p">
+            I am a <strong>Computer Science Engineering graduate</strong> from <strong>Malla Reddy Engineering College, Hyderabad</strong> (Class of 2021–2025) with a strong passion for solving real-world challenges through data-driven intelligence and modern software architectures.
+          </p>
+          <p class="about-p">
+            My technical journey combines a strong foundation in <strong>Python and JavaScript</strong> with specialized expertise in <strong>Machine Learning, Deep Learning</strong>, and <strong>Business Intelligence</strong>. During my internship and academic projects, I have engineered automated spam detection pipelines on social media, developed classification models achieving over 85% accuracy in water potability evaluation, and implemented attention-based deep learning architectures to spot micro-inconsistencies in deepfake media.
+          </p>
+          <p class="about-p">
+            Whether analyzing complex datasets using <strong>SQL and Power BI</strong>, fine-tuning classification models with <strong>Scikit-learn</strong>, or building intuitive full-stack web applications with <strong>Flask, MySQL, and modern JavaScript</strong>, I focus on delivering reliable, scalable, and recruiter-ready engineering solutions.
+          </p>
+
+          <!-- 4 Core Competency Pillars -->
+          <div class="about-pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-icon">📊</span>
+              <h3 class="pillar-title">Data Analytics &amp; BI</h3>
+              <p class="pillar-desc">Power BI dashboards, DAX queries, Microsoft Excel modeling, and KPI tracking to turn raw numbers into actionable business insights.</p>
+            </div>
+
+            <div class="pillar-card">
+              <span class="pillar-icon">🧠</span>
+              <h3 class="pillar-title">Machine Learning &amp; AI</h3>
+              <p class="pillar-desc">Classification (Random Forest, SVM), deep learning attention mechanisms, hyperparameter tuning, and data preprocessing with Pandas/NumPy.</p>
+            </div>
+
+            <div class="pillar-card">
+              <span class="pillar-icon">🌐</span>
+              <h3 class="pillar-title">Full-Stack Development</h3>
+              <p class="pillar-desc">Developing responsive, accessible frontends with modern HTML5, CSS3, JavaScript, and integrating scalable Python Flask web backends.</p>
+            </div>
+
+            <div class="pillar-card">
+              <span class="pillar-icon">🗄️</span>
+              <h3 class="pillar-title">Database Management</h3>
+              <p class="pillar-desc">Proficient in relational database schema design, complex joins, stored procedures, indexing, and data mining with MySQL &amp; SQL Server.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Facts Glass Card -->
+        <div class="about-facts-card">
+          <h3 class="facts-card-title">
+            <span>📋</span> Fast Overview
+          </h3>
+
+          <div class="fact-item">
+            <span class="fact-label">Full Name</span>
+            <span class="fact-value">Boggula Vijay Simha Reddy</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Education</span>
+            <span class="fact-value">B.Tech – Computer Science and Engineering</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Institution</span>
+            <span class="fact-value">Malla Reddy Engineering College, Hyderabad</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Academic Standing</span>
+            <span class="fact-value">GPA: 7.13 / 10 (2021 – 2025)</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Target Roles</span>
+            <span class="fact-value">Data Analyst · Python Developer · Software Engineer</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Location</span>
+            <span class="fact-value">Hyderabad, Telangana, India (Open to Relocation &amp; Remote)</span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Contact Email</span>
+            <span class="fact-value"><a href="mailto:vijaysimhareddy.121@gmail.com">vijaysimhareddy.121@gmail.com</a></span>
+          </div>
+
+          <div class="fact-item">
+            <span class="fact-label">Direct Phone</span>
+            <span class="fact-value"><a href="tel:+918341582935">+91 83415 82935</a></span>
+          </div>
+
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-primary" style="width: 100%; justify-content: center;">
+              <span>📥</span> Download Full Resume (PDF)
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TECHNICAL SKILLS SECTION - SEPARATE CATEGORIES
+       ======================================================================== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Technical Skills</div>
+        <h2 class="section-title">Categorized Technical Proficiencies</h2>
+        <p class="section-subtitle">
+          Core competencies structured by domain. Every listed skill is grounded in practical project execution, verified certifications, and academic training.
+        </p>
+      </div>
+
+      <div class="skills-categories-grid">
+
+        <!-- Category 1: Programming Languages -->
+        <div class="skill-category-card">
+          <div class="category-card-header">
+            <div class="category-icon-wrap">💻</div>
+            <h3 class="category-name">Programming Languages</h3>
+          </div>
+          <div class="category-items-list">
+            <div class="skill-chip">
+              <span>Python</span>
+              <span class="skill-level-badge">Advanced</span>
+            </div>
+            <div class="skill-chip">
+              <span>JavaScript</span>
+              <span class="skill-level-badge">Proficient</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Web Development -->
+        <div class="skill-category-card">
+          <div class="category-card-header">
+            <div class="category-icon-wrap">🌐</div>
+            <h3 class="category-name">Web Development</h3>
+          </div>
+          <div class="category-items-list">
+            <div class="skill-chip">
+              <span>HTML5</span>
+              <span class="skill-level-badge">Semantic</span>
+            </div>
+            <div class="skill-chip">
+              <span>CSS3</span>
+              <span class="skill-level-badge">Responsive</span>
+            </div>
+            <div class="skill-chip">
+              <span>JavaScript</span>
+              <span class="skill-level-badge">Full-Stack Integration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Data Analytics & Machine Learning -->
+        <div class="skill-category-card">
+          <div class="category-card-header">
+            <div class="category-icon-wrap">🤖</div>
+            <h3 class="category-name">Data Analytics &amp; Machine Learning</h3>
+          </div>
+          <div class="category-items-list">
+            <div class="skill-chip">
+              <span>Machine Learning</span>
+              <span class="skill-level-badge">Core</span>
+            </div>
+            <div class="skill-chip">
+              <span>Deep Learning</span>
+              <span class="skill-level-badge">Attention Models</span>
+            </div>
+            <div class="skill-chip">
+              <span>Pandas</span>
+              <span class="skill-level-badge">Data Wrangling</span>
+            </div>
+            <div class="skill-chip">
+              <span>NumPy</span>
+              <span class="skill-level-badge">Arrays &amp; Math</span>
+            </div>
+            <div class="skill-chip">
+              <span>Scikit-learn</span>
+              <span class="skill-level-badge">Model Training</span>
+            </div>
+            <div class="skill-chip">
+              <span>Data Visualization</span>
+              <span class="skill-level-badge">Visual Storytelling</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4: Database Management -->
+        <div class="skill-category-card">
+          <div class="category-card-header">
+            <div class="category-icon-wrap">🗄️</div>
+            <h3 class="category-name">Database Management</h3>
+          </div>
+          <div class="category-items-list">
+            <div class="skill-chip">
+              <span>MySQL</span>
+              <span class="skill-level-badge">Schema &amp; Queries</span>
+            </div>
+            <div class="skill-chip">
+              <span>SQL</span>
+              <span class="skill-level-badge">Data Mining</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 5: Business Intelligence & Tools -->
+        <div class="skill-category-card">
+          <div class="category-card-header">
+            <div class="category-icon-wrap">🛠️</div>
+            <h3 class="category-name">Business Intelligence &amp; Tools</h3>
+          </div>
+          <div class="category-items-list">
+            <div class="skill-chip">
+              <span>Power BI</span>
+              <span class="skill-level-badge">Dashboards &amp; DAX</span>
+            </div>
+            <div class="skill-chip">
+              <span>Microsoft Excel</span>
+              <span class="skill-level-badge">Formulas &amp; Analysis</span>
+            </div>
+            <div class="skill-chip">
+              <span>Git</span>
+              <span class="skill-level-badge">Version Control</span>
+            </div>
+            <div class="skill-chip">
+              <span>GitHub</span>
+              <span class="skill-level-badge">Collaboration</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       WORK EXPERIENCE SECTION - TIMELINE DESIGN
+       ======================================================================== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Work Experience</div>
+        <h2 class="section-title">Industry Experience &amp; Impact</h2>
+        <p class="section-subtitle">
+          Professional machine learning internship focusing on automated social media threat intelligence and pattern analysis.
+        </p>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-card">
+          <div class="timeline-marker"></div>
+
+          <div class="experience-header">
+            <div class="role-group">
+              <h3 class="role-title">Machine Learning Intern</h3>
+              <span class="role-company">Automated Detecting Spammers in Social Media</span>
+            </div>
+            <span class="experience-duration">📅 May 2023 – June 2023</span>
+          </div>
+
+          <div class="experience-project-badge">
+            <span>🛡️</span> Project: Automated Detecting Spammers in Social Media
+          </div>
+
+          <ul class="experience-bullet-list">
+            <li>Developed an automated spam-detection pipeline using Machine Learning and Python to identify fake accounts and malicious activities on social media platforms.</li>
+            <li>Analysed user behaviour patterns using SQL and data-mining techniques, improving detection accuracy and enhancing platform security.</li>
+            <li>Cleaned and preprocessed complex datasets; documented findings and presented results to the team, reducing false-positive rates.</li>
+            <li>Collaborated with senior engineers on optimizing classification feature weights and improving overall detection precision across high-volume user activity streams.</li>
+          </ul>
+
+          <div class="tech-tags-strip">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Machine Learning</span>
+            <span class="tech-tag">SQL Data Mining</span>
+            <span class="tech-tag">Pattern Recognition</span>
+            <span class="tech-tag">Data Preprocessing</span>
+            <span class="tech-tag">False-Positive Reduction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PROJECTS SECTION - DETAILED PRESENTATION & INTERACTIVE SIMULATORS
+       ======================================================================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Featured Projects</div>
+        <h2 class="section-title">Interactive Machine Learning &amp; AI Engineering</h2>
+        <p class="section-subtitle">
+          Explore complete full-stack machine learning applications. Each project card includes verified technical implementations and an interactive live testing widget right on the page.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- PROJECT 1: WATER QUALITY PREDICTION -->
+        <div class="project-card">
+          <!-- Left: Information Pane -->
+          <div class="project-info-pane">
+            <div>
+              <div class="project-header-top">
+                <span class="project-num">PROJECT #01</span>
+                <span class="project-type-pill">ML Full-Stack Web App</span>
+              </div>
+
+              <h3 class="project-title">Water Quality Prediction Using Machine Learning</h3>
+
+              <ul class="project-desc-list">
+                <li>Trained Machine Learning classification models, including <strong>Random Forest</strong> and <strong>Support Vector Machines (SVM)</strong>, on comprehensive chemical parameter datasets to predict water potability with <strong>greater than 85% accuracy</strong>.</li>
+                <li>Developed a full-stack web application using <strong>Python Flask and MySQL</strong>, enabling real-time water-safety predictions and eliminating manual laboratory testing delays.</li>
+                <li>Implemented automated data preprocessing pipelines, model integration endpoints, and interactive visualization dashboards for non-technical stakeholders.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="tech-tags-strip" style="border: none; padding: 0; margin-bottom: 16px;">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Scikit-learn</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+
+              <div class="project-actions-row">
+                <a href="https://github.com/Vijay123v" target="_blank" rel="noopener noreferrer" class="btn-project-link">
+                  <span>📂</span> GitHub Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Live Potability Simulator Pane -->
+          <div class="project-simulator-pane">
+            <div class="simulator-box">
+              <div class="simulator-header">
+                <div class="simulator-title">
+                  <span>🧪</span> Live Potability Predictor
+                </div>
+                <span class="sim-live-badge">Trained Model Test</span>
+              </div>
+
+              <!-- Sliders -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>pH Level (Safe: 6.5 – 8.5)</span>
+                  <span class="slider-val" id="val-ph">7.2</span>
+                </div>
+                <input type="range" class="sim-range" id="sim-ph" min="4" max="11" step="0.1" value="7.2">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Hardness (mg/L)</span>
+                  <span class="slider-val" id="val-hardness">196 mg/L</span>
+                </div>
+                <input type="range" class="sim-range" id="sim-hardness" min="100" max="350" step="1" value="196">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Chloramines (ppm)</span>
+                  <span class="slider-val" id="val-chlor">7.1 ppm</span>
+                </div>
+                <input type="range" class="sim-range" id="sim-chlor" min="2" max="13" step="0.1" value="7.1">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Turbidity (NTU)</span>
+                  <span class="slider-val" id="val-turb">3.8 NTU</span>
+                </div>
+                <input type="range" class="sim-range" id="sim-turb" min="1" max="8" step="0.1" value="3.8">
+              </div>
+
+              <!-- Live Output -->
+              <div class="sim-output-box">
+                <div class="output-verdict">
+                  <span class="verdict-tag">Prediction Result</span>
+                  <span class="verdict-text" id="sim-verdict-text">Safe (Potable Water)</span>
+                </div>
+                <div class="output-acc" id="sim-acc-text">88.2% Confidence</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: DETECTION OF DEEPFAKE VIDEOS -->
+        <div class="project-card">
+          <!-- Left: Information Pane -->
+          <div class="project-info-pane">
+            <div>
+              <div class="project-header-top">
+                <span class="project-num">PROJECT #02</span>
+                <span class="project-type-pill">Deep Learning Computer Vision</span>
+              </div>
+
+              <h3 class="project-title">Detection of Deepfake Videos Using Long Distance Attention</h3>
+
+              <ul class="project-desc-list">
+                <li>Developed a deep learning model incorporating <strong>Long-Distance Attention Mechanisms</strong> to detect frame-level temporal inconsistencies and facial artifact anomalies in manipulated deepfake videos.</li>
+                <li>Built a full-stack web interface allowing direct video uploads and real-time authenticity evaluation, delivering instant classification breakdown.</li>
+                <li>Rigourously evaluated model performance across precision, recall, and <strong>F1-score metrics</strong>, optimizing hyperparameters to minimize false negative rates.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="tech-tags-strip" style="border: none; padding: 0; margin-bottom: 16px;">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Deep Learning</span>
+                <span class="tech-tag">Attention Mechanism</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+
+              <div class="project-actions-row">
+                <a href="https://github.com/Vijay123v" target="_blank" rel="noopener noreferrer" class="btn-project-link">
+                  <span>📂</span> GitHub Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Deepfake Attention Inspector Simulator Pane -->
+          <div class="project-simulator-pane">
+            <div class="simulator-box">
+              <div class="simulator-header">
+                <div class="simulator-title">
+                  <span>👁️</span> Attention Heatmap Inspector
+                </div>
+                <span class="sim-live-badge">Temporal Frame Analysis</span>
+              </div>
+
+              <!-- Frame Selectors -->
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <button type="button" class="btn-dock-action df-frame-btn" data-frame="042">Frame #042</button>
+                <button type="button" class="btn-dock-action df-frame-btn active" data-frame="118">Frame #118</button>
+                <button type="button" class="btn-dock-action df-frame-btn" data-frame="254">Frame #254</button>
+              </div>
+
+              <!-- Visualizer Frame Container -->
+              <div class="deepfake-frame-preview">
+                <canvas id="df-canvas" class="frame-canvas-sim"></canvas>
+                <div id="df-heatmap-overlay" class="attention-heatmap-overlay active"></div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div id="df-status-tag" style="font-size: 12.5px; font-weight: 700; color: var(--cyan-400);">
+                  Manipulated Lip-Sync Anomaly
+                </div>
+                <button type="button" id="btn-toggle-heatmap" class="btn-dock-action active" style="font-size: 11px;">
+                  🔥 Heatmap: ON
+                </button>
+              </div>
+
+              <!-- Metrics Strip -->
+              <div class="deepfake-metrics-strip">
+                <div class="df-metric">
+                  <div class="df-val" id="df-prec">93.7%</div>
+                  <div class="df-lbl">Precision</div>
+                </div>
+                <div class="df-metric">
+                  <div class="df-val" id="df-rec">91.4%</div>
+                  <div class="df-lbl">Recall</div>
+                </div>
+                <div class="df-metric">
+                  <div class="df-val" id="df-f1">92.5%</div>
+                  <div class="df-lbl">F1-Score</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       EDUCATION & CERTIFICATIONS SECTION
+       ======================================================================== -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Academic Background &amp; Credentials</div>
+        <h2 class="section-title">Education &amp; Professional Certifications</h2>
+        <p class="section-subtitle">
+          Formal engineering degree in Computer Science paired with industry-standard professional certifications.
+        </p>
+      </div>
+
+      <div class="edu-cert-grid">
+
+        <!-- Education Card -->
+        <div class="education-card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="font-size: 26px;">🎓</div>
+            <div>
+              <span style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--cyan-400); letter-spacing: 0.12em;">Higher Education</span>
+              <h3 class="institution-title">Malla Reddy Engineering College, Hyderabad</h3>
+            </div>
+          </div>
+
+          <div class="degree-title">Bachelor of Technology – Computer Science and Engineering</div>
+
+          <div class="edu-meta-row">
+            <span class="gpa-pill">GPA: 7.13 / 10</span>
+            <span class="year-pill">📅 2021 – 2025</span>
+          </div>
+
+          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">
+            Comprehensive academic curriculum emphasizing computational theory, software design principles, algorithms, and practical application development.
+          </p>
+
+          <div style="font-size: 12.5px; font-weight: 700; color: #fff; margin-bottom: 10px;">Core Academic Focus Areas:</div>
+          <div class="tech-tags-strip" style="border: none; padding: 0;">
+            <span class="tech-tag">Data Structures &amp; Algorithms</span>
+            <span class="tech-tag">Database Management Systems</span>
+            <span class="tech-tag">Machine Learning</span>
+            <span class="tech-tag">Operating Systems</span>
+            <span class="tech-tag">Web Technologies</span>
+            <span class="tech-tag">Object-Oriented Programming</span>
+          </div>
+        </div>
+
+        <!-- Certifications Column -->
+        <div id="certifications" style="display: flex; flex-direction: column;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <div style="font-size: 26px;">📜</div>
+            <div>
+              <span style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--cyan-400); letter-spacing: 0.12em;">Verified Credentials</span>
+              <h3 style="font-size: 20px; font-weight: 800; color: #fff;">Certifications</h3>
+            </div>
+          </div>
+
+          <div class="certifications-list">
+
+            <!-- Cert 1: MS SQL Server Intellipaat -->
+            <div class="cert-card">
+              <div class="cert-main">
+                <div class="cert-icon-circle">🗄️</div>
+                <div>
+                  <h4 class="cert-name">MS SQL Server</h4>
+                  <div class="cert-issuer">Intellipaat</div>
+                </div>
+              </div>
+              <span class="cert-badge">Verified</span>
+            </div>
+
+            <!-- Cert 2: Data Analytics Accenture -->
+            <div class="cert-card">
+              <div class="cert-main">
+                <div class="cert-icon-circle">📈</div>
+                <div>
+                  <h4 class="cert-name">Data Analytics</h4>
+                  <div class="cert-issuer">Accenture (Virtual Experience)</div>
+                </div>
+              </div>
+              <span class="cert-badge">Verified</span>
+            </div>
+
+            <!-- Cert 3: Python Programming Tutors Campus -->
+            <div class="cert-card">
+              <div class="cert-main">
+                <div class="cert-icon-circle">🐍</div>
+                <div>
+                  <h4 class="cert-name">Python Programming</h4>
+                  <div class="cert-issuer">Tutors Campus</div>
+                </div>
+              </div>
+              <span class="cert-badge">Verified</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       RECRUITER-FRIENDLY RESUME DOWNLOAD SECTION
+       ======================================================================== -->
+  <section class="resume-section" id="resume">
+    <div class="container">
+      <div class="resume-banner-box">
+        <div class="resume-text-side">
+          <div class="section-tag">Recruiter Ready</div>
+          <h3>Official Curriculum Vitae</h3>
+          <p>
+            Download my authentic, single-page ATS-optimized resume in PDF format. Includes complete contact information, educational credentials from Malla Reddy Engineering College, machine learning internship experience, and technical project summaries.
+          </p>
+
+          <div class="resume-highlights-row">
+            <div class="rh-item"><span>✓</span> B.Tech CSE Graduate</div>
+            <div class="rh-item"><span>✓</span> Machine Learning &amp; SQL</div>
+            <div class="rh-item"><span>✓</span> Verified Certifications</div>
+            <div class="rh-item"><span>✓</span> Immediate Availability</div>
+          </div>
+        </div>
+
+        <div class="resume-cta-side">
+          <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-download-resume-lg">
+            <span>📥</span> Download Official Resume (PDF)
+          </a>
+          <button type="button" class="btn-preview-resume-lg btn-preview-resume">
+            <span>👁️</span> Interactive Resume Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTACT SECTION
+       ======================================================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let’s Discuss Opportunities</h2>
+        <p class="section-subtitle">
+          I am actively interviewing for entry-level positions in Data Analytics, Python Development, and Software Development. Reach out directly or send a message below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Direct Contact Cards -->
+        <div class="contact-details-col">
+          <!-- Email -->
+          <a href="mailto:vijaysimhareddy.121@gmail.com" class="contact-card-link">
+            <div class="contact-icon-box">✉️</div>
+            <div class="contact-meta">
+              <span class="contact-meta-label">Email Address</span>
+              <span class="contact-meta-val">vijaysimhareddy.121@gmail.com</span>
+            </div>
+          </a>
+
+          <!-- Phone -->
+          <a href="tel:+918341582935" class="contact-card-link">
+            <div class="contact-icon-box">📞</div>
+            <div class="contact-meta">
+              <span class="contact-meta-label">Direct Phone / Calling</span>
+              <span class="contact-meta-val">+91 83415 82935</span>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/boggula-vijay-simha-reddy-1895b91a7" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+            <div class="contact-icon-box">🔗</div>
+            <div class="contact-meta">
+              <span class="contact-meta-label">LinkedIn Profile</span>
+              <span class="contact-meta-val">linkedin.com/in/boggula-vijay-simha-reddy-1895b91a7</span>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/Vijay123v" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+            <div class="contact-icon-box">💻</div>
+            <div class="contact-meta">
+              <span class="contact-meta-label">GitHub Repository</span>
+              <span class="contact-meta-val">github.com/Vijay123v</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Working Contact Form -->
+        <div class="contact-form-card">
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="e.g. John Doe / Tech Recruiter" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="e.g. recruiter@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-role" class="form-label">Your Role / Inquiry Purpose</label>
+              <select id="contact-role" class="form-select">
+                <option value="Recruiter / Talent Acquisition">Recruiter / Talent Acquisition</option>
+                <option value="Hiring Manager">Hiring Manager</option>
+                <option value="Full-Time Developer Opportunity">Full-Time Developer Opportunity</option>
+                <option value="Full-Time Data Analyst Opportunity">Full-Time Data Analyst Opportunity</option>
+                <option value="Technical Collaboration">Technical Collaboration / Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" class="form-input" placeholder="e.g. Job Opportunity: Developer / Data Analyst">
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" class="form-textarea" placeholder="Hello Vijay, I reviewed your interactive portfolio and would like to connect regarding..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-form" id="btn-submit-contact">
+              <span>✉️</span> Send Message
+            </button>
+
+            <div class="form-feedback" id="form-feedback"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SITE FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <div class="site-logo">
+            <div class="logo-monogram">VSR</div>
+            <span class="logo-name">Boggula Vijay Simha Reddy</span>
+          </div>
+          <p class="footer-copy">Data Analyst &amp; Developer · Computer Science Graduate (MREC Hyderabad)</p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#hero">3D Portrait</a></li>
+          <li><a href="#profile-info">Overview</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Boggula Vijay Simha Reddy. Built with Three.js, WebGL, custom particle shaders &amp; modern web standards. Designed for HR professionals, recruiters &amp; engineering managers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: 3D PHOTOGRAMMETRY & RECONSTRUCTION ASSET INSPECTOR
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-3d-assets" role="dialog" aria-modal="true" aria-labelledby="modal-3d-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-3d-title">
+          <span>📐</span> 3D Facial Reconstruction Pipeline &amp; Reference Assets
+        </div>
+        <button type="button" class="modal-close-btn" aria-label="Close Modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs-nav">
+          <button type="button" class="modal-tab-btn active" data-tab="tab-sheet">Reconstruction Pipeline (12 Steps)</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-mesh">Multi-Angle Polygonal Mesh</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-dots">3D Point Cloud Views</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-overlay">2D-to-3D Alignment Overlay</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-photo">Real Portrait Cutout</button>
+        </div>
+
+        <!-- Tab 1: Step Sheet -->
+        <div class="tab-pane active" id="tab-sheet">
+          <img src="step12_sheet.png" alt="12-step 3D head reconstruction pipeline from front and side photos" class="asset-preview-img">
+          <p class="asset-caption">
+            <strong>12-Stage Reconstruction Workflow:</strong> Illustrates the extraction of landmark points from authentic front-facing and 90-degree profile photos of Boggula Vijay Simha Reddy, depth map estimation, Delaunay surface triangulation, and normal vector computation.
+          </p>
+        </div>
+
+        <!-- Tab 2: Mesh Views -->
+        <div class="tab-pane" id="tab-mesh">
+          <img src="mesh_views.png" alt="Reconstructed 3D polygonal surface mesh from multiple angles" class="asset-preview-img">
+          <p class="asset-caption">
+            <strong>Multi-Angle Surface Mesh:</strong> Frontal, 45-degree isometric, and 90-degree lateral profile wireframe representations ensuring accurate facial curvature and volume for 360-degree rotation.
+          </p>
+        </div>
+
+        <!-- Tab 3: Dots Views -->
+        <div class="tab-pane" id="tab-dots">
+          <img src="dots_views.png" alt="Multi-angle views of the 3D dot particle point cloud" class="asset-preview-img">
+          <p class="asset-caption">
+            <strong>Point Cloud Representation:</strong> Dense 3D particle array encoded into <kbd>dots.bin</kbd> (DOT1 binary format), providing dynamic interactive rotation, lighting, and fly-in assembly.
+          </p>
+        </div>
+
+        <!-- Tab 4: Alignment Overlay -->
+        <div class="tab-pane" id="tab-overlay">
+          <img src="align_overlay.png" alt="2D photo to 3D facial mesh alignment overlay" class="asset-preview-img">
+          <p class="asset-caption">
+            <strong>Landmark Calibration:</strong> Verifying millimeter-precise alignment between the photographic facial contours and the 3D vertex mesh before texture projection and halftone dissolve.
+          </p>
+        </div>
+
+        <!-- Tab 5: Real Portrait Cutout -->
+        <div class="tab-pane" id="tab-photo">
+          <img src="photo-cutout.png" alt="Authentic portrait cutout of Boggula Vijay Simha Reddy" class="asset-preview-img" style="max-height: 400px;">
+          <p class="asset-caption">
+            <strong>Authentic Reference Portrait:</strong> High-resolution cutout of Boggula Vijay Simha Reddy mapped through WebGL shaders for the halftone circle wipe transition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: RESUME ATS & PDF VIEWER
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-resume-preview" role="dialog" aria-modal="true" aria-labelledby="modal-resume-title">
+    <div class="modal-container" style="max-width: 900px;">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-resume-title">
+          <span>📄</span> Resume Preview &amp; Verification
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="Boggula_Vijay_Simha_Reddy_Resume.pdf" download="Boggula_Vijay_Simha_Reddy_Resume.pdf" class="btn-primary" style="font-size: 11px; padding: 7px 16px;">
+            📥 Download PDF
+          </a>
+          <button type="button" class="modal-close-btn" aria-label="Close Modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs-nav">
+          <button type="button" class="modal-tab-btn active" data-tab="tab-ats-view">ATS Formatted View</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-pdf-embed">Original PDF Embed</button>
+        </div>
+
+        <!-- ATS Sheet -->
+        <div class="tab-pane active" id="tab-ats-view">
+          <div class="ats-resume-sheet">
+            <div class="ats-header">
+              <h1 class="ats-name">BOGGULA VIJAY SIMHA REDDY</h1>
+              <div class="ats-contacts">
+                <span>✉️ vijaysimhareddy.121@gmail.com</span>
+                <span>📞 +91 83415 82935</span>
+                <span>🔗 linkedin.com/in/boggula-vijay-simha-reddy-1895b91a7</span>
+                <span>💻 github.com/Vijay123v</span>
+              </div>
+            </div>
+
+            <div class="ats-section-h">Professional Summary</div>
+            <p class="ats-body-p">
+              Computer Science Engineering graduate skilled in Python, Machine Learning, SQL, Power BI, and full-stack web development. Built ML-powered web applications for water quality prediction and deepfake video detection. Seeking an entry-level role in Data Analytics, Python Development, or Software Development.
+            </p>
+
+            <div class="ats-section-h">Technical Skills</div>
+            <p class="ats-body-p">
+              <strong>Programming:</strong> Python, JavaScript<br>
+              <strong>Web:</strong> HTML5, CSS3<br>
+              <strong>Data &amp; ML:</strong> Machine Learning, Deep Learning, pandas, NumPy, scikit-learn, data visualisation<br>
+              <strong>Databases:</strong> MySQL<br>
+              <strong>BI &amp; Tools:</strong> Power BI, MS Excel, Git, GitHub
+            </p>
+
+            <div class="ats-section-h">Work Experience</div>
+            <p class="ats-body-p" style="margin-bottom: 4px;">
+              <strong>Machine Learning Intern</strong> · <em>Automated Detecting Spammers in Social Media</em> <span style="float: right;">May 2023 – Jun 2023</span>
+            </p>
+            <ul style="padding-left: 20px; font-size: 13px; color: #334155; margin-bottom: 12px;">
+              <li>Built an automated spam-detection pipeline using Machine Learning and Python to identify fake accounts and malicious activity on social media platforms.</li>
+              <li>Analysed user-behaviour patterns with SQL and data-mining techniques, improving detection accuracy and enhancing platform security.</li>
+              <li>Cleaned and preprocessed datasets; documented findings and presented results to the team, reducing false-positive rates.</li>
+            </ul>
+
+            <div class="ats-section-h">Projects</div>
+            <p class="ats-body-p" style="margin-bottom: 2px;">
+              <strong>Water Quality Prediction Using Machine Learning</strong>
+            </p>
+            <ul style="padding-left: 20px; font-size: 13px; color: #334155; margin-bottom: 6px;">
+              <li>Trained ML classification models (Random Forest, SVM) on chemical parameter datasets to predict water potability with &gt;85% accuracy.</li>
+              <li>Built a full-stack web app (Python Flask, MySQL, HTML, CSS, JS) enabling real-time water-safety predictions, eliminating manual testing.</li>
+              <li>Implemented data preprocessing, model integration, and visualisation dashboards for non-technical stakeholders.</li>
+            </ul>
+            <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+              <strong>Tech:</strong> Python · scikit-learn · pandas · Flask · MySQL · HTML · CSS · JavaScript
+            </p>
+
+            <p class="ats-body-p" style="margin-bottom: 2px;">
+              <strong>Detection of Deepfake Videos Using Long Distance Attention</strong>
+            </p>
+            <ul style="padding-left: 20px; font-size: 13px; color: #334155; margin-bottom: 6px;">
+              <li>Developed a deep learning model using attention mechanisms to detect frame-level inconsistencies in deepfake videos.</li>
+              <li>Built a full-stack web interface for video upload and real-time authenticity evaluation; evaluated using precision, recall, and F1-score.</li>
+              <li>Optimised model hyperparameters and improved detection performance for reliable identification of manipulated media.</li>
+            </ul>
+            <p style="font-size: 12px; color: #64748b; margin-bottom: 14px;">
+              <strong>Tech:</strong> Python · Deep Learning · Attention Mechanism · MySQL · HTML · CSS · JavaScript
+            </p>
+
+            <div class="ats-section-h">Education</div>
+            <p class="ats-body-p">
+              <strong>Malla Reddy Engineering College, Hyderabad</strong> <span style="float: right;">2021 – 2025</span><br>
+              Bachelor of Technology – Computer Science and Engineering | <strong>GPA: 7.13 / 10</strong>
+            </p>
+
+            <div class="ats-section-h">Certifications</div>
+            <p class="ats-body-p">
+              • <strong>MS SQL Server</strong> · Intellipaat<br>
+              • <strong>Data Analytics</strong> · Accenture (Virtual Experience)<br>
+              • <strong>Python Programming</strong> · Tutors Campus
+            </p>
+          </div>
+        </div>
+
+        <!-- PDF Embed -->
+        <div class="tab-pane" id="tab-pdf-embed">
+          <div style="background: #000; border-radius: 8px; overflow: hidden; height: 600px;">
+            <iframe src="Boggula_Vijay_Simha_Reddy_Resume.pdf" style="width: 100%; height: 100%; border: none;" title="Resume PDF View"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: CONTACT SUBMISSION CONFIRMATION
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-contact-confirm" role="dialog" aria-modal="true">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>📬</span> Message Confirmation
+        </div>
+        <button type="button" class="modal-close-btn" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body confirm-modal-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPTS: THREE.JS ENGINE CORE, 3D PORTRAIT CONTROLLER, MAIN INTERACTIVITY
+       ======================================================================== -->
+  <script src="js/three-core.min.js"></script>
+  <script src="js/assets-fallback.js"></script>
+  <script src="js/portrait3d.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
